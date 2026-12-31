@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>LG Smart TV Remote</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#111;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+header{
+padding:25px;
+font-size:26px;
+font-weight:bold;
+color:#e60028;
+}
+.container{
+max-width:400px;
+margin:auto;
+padding:15px;
+}
+.screen{
+background:#222;
+border-radius:20px;
+padding:20px;
+margin-bottom:20px;
+}
+button{
+border:0;
+background:#292929;
+color:white;
+border-radius:15px;
+font-size:18px;
+padding:18px;
+margin:6px;
+min-width:65px;
+cursor:pointer;
+}
+button:active{background:#e60028}
+.power{
+background:#e60028;
+border-radius:50%;
+width:75px;
+height:75px;
+font-size:28px;
+}
+.pad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+max-width:250px;
+margin:20px auto;
+}
+.pad button{margin:0}
+.ok{
+background:#e60028;
+border-radius:50%;
+}
+input{
+padding:15px;
+width:75%;
+border-radius:10px;
+border:0;
+margin:8px;
+}
+.small{
+font-size:13px;
+color:#aaa;
+}
+</style>
+</head>
+
+<body>
+<header>LG SMART REMOTE</header>
+
+<div class="container">
+
+<div class="screen">
+<p>LG SMART TV</p>
+<button class="power" onclick="send('POWER')">⏻</button>
+<p id="status">Not Connected</p>
+</div>
+
+<h3>Navigation</h3>
+
+<div class="pad">
+<button></button>
+<button onclick="send('UP')">▲</button>
+<button></button>
+
+<button onclick="send('LEFT')">◀</button>
+<button class="ok" onclick="send('ENTER')">OK</button>
+<button onclick="send('RIGHT')">▶</button>
+
+<button onclick="send('BACK')">↩</button>
+<button onclick="send('DOWN')">▼</button>
+<button onclick="send('HOME')">⌂</button>
+</div>
+
+<h3>Volume & Channels</h3>
+
+<button onclick="send('VOLUMEUP')">VOL +</button>
+<button onclick="send('VOLUMEDOWN')">VOL -</button>
+<button onclick="send('MUTE')">MUTE</button>
+
+<br>
+
+<button onclick="send('CHANNELUP')">CH +</button>
+<button onclick="send('CHANNELDOWN')">CH -</button>
+
+<h3>Connection</h3>
+
+<input id="ip" placeholder="TV IP Address">
+
+<br>
+
+<button onclick="connectTV()">CONNECT TV</button>
+
+<p class="small">LG WebOS Smart TV Remote</p>
+
+</div>
+
+<script>
+function connectTV(){
+let ip=document.getElementById('ip').value.trim();
+
+if(!ip){
+alert('Enter TV IP Address');
+return;
+}
+
+localStorage.setItem('tvip',ip);
+
+document.getElementById('status').innerText=
+'IP Saved: '+ip;
+}
+
+function send(key){
+alert('Connection module required for: '+key);
+}
+
+document.getElementById('ip').value=
+localStorage.getItem('tvip')||'';
+</script>
+
+</body>
+</html>
